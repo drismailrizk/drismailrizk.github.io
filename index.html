@@ -51,6 +51,22 @@
   .buttons a:hover { background: #96753d; }
   .contact { text-align: center; margin-top: 2.4rem; }
   .contact .email { direction: ltr; unicode-bidi: embed; font-size: 1.2rem; }
+  .contact-form { max-width: 34rem; margin: 1.5rem auto 0; text-align: right; }
+  .contact-form label { display: block; margin-bottom: .35rem; color: #4a3421; font-weight: bold; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; margin-bottom: 1rem; padding: .65rem .8rem;
+    border: 1px solid #d8c49a; border-radius: 8px; background: #fffaf0;
+    color: #2e241a; font-family: inherit; font-size: 1.05rem;
+  }
+  .contact-form button {
+    display: block; margin: .5rem auto 0; padding: .65rem 2.4rem;
+    border: 0; border-radius: 999px; background: #b08d4f; color: #fffaf0;
+    font-family: inherit; font-size: 1.15rem; font-weight: bold; cursor: pointer;
+  }
+  .contact-form button:hover { background: #96753d; }
+  .form-status { min-height: 2rem; margin-top: 1rem; text-align: center; }
+  .visits { text-align: center; margin-top: 2rem; color: #8a6d3b; font-size: 1.05rem; }
+  .visits img { vertical-align: middle; margin-right: .5rem; }
   footer { text-align: center; color: #a08b6a; font-size: 1rem; margin-top: 3rem; }
 </style>
 </head>
@@ -99,7 +115,52 @@
   <div class="contact">
     <h2>للتواصل الرسمي</h2>
     <div class="email">acc.ismailrizk@gmail.com</div>
+    <form class="contact-form" id="contact-form">
+      <label for="contact-name">الاسم</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" required>
+      <label for="contact-email">البريد الإلكتروني</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" required>
+      <label for="contact-message">رسالتك</label>
+      <textarea id="contact-message" name="message" rows="5" required></textarea>
+      <button type="submit">إرسال</button>
+      <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+    </form>
   </div>
+
+  <div class="visits">
+    عدد زيارات الموقع
+    <img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fdrismailrizk.github.io&amp;count_bg=%23B08D4F&amp;title_bg=%234A3421&amp;icon=&amp;icon_color=%23FFFaf0&amp;title=visits&amp;edge_flat=false" alt="عداد زيارات الموقع">
+  </div>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var status = document.getElementById('form-status');
+    var button = event.target.querySelector('button[type="submit"]');
+    status.textContent = 'جارٍ الإرسال…';
+    button.disabled = true;
+    fetch('https://formsubmit.co/ajax/acc.ismailrizk@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        message: document.getElementById('contact-message').value,
+        _subject: 'رسالة من الموقع الرسمي — تحت تأثير حالة استثنائية',
+        _captcha: 'false'
+      })
+    }).then(function (response) { return response.json(); }).then(function (data) {
+      if (data.success === 'true' || data.success === true) {
+        status.textContent = 'وصلت رسالتك، شكرًا لتواصلك.';
+        event.target.reset();
+      } else {
+        status.textContent = 'تعذر الإرسال الآن، برجاء المحاولة لاحقًا أو المراسلة على البريد الرسمي أعلاه.';
+      }
+    }).catch(function () {
+      status.textContent = 'تعذر الإرسال الآن، برجاء المحاولة لاحقًا أو المراسلة على البريد الرسمي أعلاه.';
+    }).finally(function () { button.disabled = false; });
+  });
+</script>
 
   <footer>إسماعيل رزق — «تحت تأثير حالة استثنائية»</footer>
 </main>
