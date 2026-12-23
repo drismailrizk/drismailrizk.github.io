@@ -139,7 +139,7 @@
     var button = event.target.querySelector('button[type="submit"]');
     status.textContent = 'جارٍ الإرسال…';
     button.disabled = true;
-    fetch('https://formsubmit.co/ajax/acc.ismailrizk@gmail.com', {
+    fetch('https://formsubmit.co/ajax/' + ['drismailrizk', 'gmail.com'].join('@'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
