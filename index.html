@@ -145,18 +145,38 @@
     padding: 1.4rem 1.6rem; margin-top: 1rem; text-align: center;
   }
   .fair .booth { font-size: 1.5rem; font-weight: bold; color: #0f4c6e; }
-  .press-intro { text-align: center; color: #315d73; margin-bottom: 1.4rem; }
-  .press { list-style: none; display: grid; gap: .85rem; }
-  .press li {
-    background: linear-gradient(135deg,#ffffff,#eef8fd);
-    border: 1px solid #bcdcf0; border-right: 5px solid #d4a017;
-    border-radius: 12px; padding: 1rem 1.25rem;
-    box-shadow: 0 6px 18px rgba(15,76,110,.07);
+  .press-intro { text-align: center; color: #315d73; margin-bottom: 1.2rem; }
+  .press-count { text-align: center; margin: 0 auto 1.6rem; }
+  .press-count span {
+    display: inline-block; padding: .45rem 1.5rem; border-radius: 999px;
+    background: linear-gradient(135deg,#0f4c6e,#0f6a8a); color: #ffffff;
+    font-weight: bold; font-size: 1.05rem; box-shadow: 0 6px 16px rgba(15,76,110,.18);
   }
-  .press a { color: #0f4c6e; text-decoration: none; font-weight: bold; font-size: 1.22rem; }
+  .press { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(17rem,1fr)); gap: 1rem; counter-reset: press; }
+  .press li {
+    position: relative; counter-increment: press;
+    background: linear-gradient(160deg,#ffffff,#eef8fd);
+    border: 1px solid #bcdcf0; border-top: 4px solid #d4a017;
+    border-radius: 14px; padding: 1.15rem 1.25rem 1.05rem;
+    box-shadow: 0 6px 18px rgba(15,76,110,.07);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .press li:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15,76,110,.13); }
+  .press li::before {
+    content: counter(press); position: absolute; top: .9rem; left: 1rem;
+    width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    background: #fdf3d7; color: #8a6d1f; border: 1px solid #e8cf8a;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: .95rem;
+  }
+  .press a { color: #0f4c6e; text-decoration: none; font-weight: bold; font-size: 1.22rem; padding-left: 2.4rem; display: inline-block; }
   .press a:hover { color: #b8860b; text-decoration: underline; }
-  .press .press-title { display: block; color: #315d73; font-size: 1.02rem; line-height: 1.7; margin-top: .15rem; }
-  .press .press-date { display: block; color: #8a6d1f; font-size: .95rem; margin-top: .2rem; }
+  .press .press-title { display: block; color: #315d73; font-size: 1.02rem; line-height: 1.7; margin-top: .3rem; }
+  .press .press-date {
+    display: inline-block; color: #8a6d1f; background: #fdf8e7;
+    border: 1px solid #ecd9a0; border-radius: 999px;
+    padding: .1rem .8rem; font-size: .92rem; margin-top: .55rem;
+  }
   .buttons { text-align: center; margin: 2.6rem 0 1rem; }
   .buttons a {
     display: inline-block; margin: .35rem; padding: .7rem 1.9rem;
@@ -237,6 +257,7 @@
 
   <h2>الكتاب في الصحافة</h2>
   <p class="press-intro">تناولت صحف ومجلات عربية خبر صدور «تحت تأثير حالة استثنائية» ومشاركته في معرض القاهرة الدولي للكتاب 2027.</p>
+  <div class="press-count"><span>10 تغطيات صحفية حتى الآن</span></div>
   <ul class="press">
     <li>
       <a href="https://alwahdanews.ae/articles/تحت-تأثير-حالة-استثنائية-كتاب-جديد-للكاتب-والباحث-إسماعيل-رزق" target="_blank" rel="noopener">صحيفة الوحدة الإماراتية</a>
