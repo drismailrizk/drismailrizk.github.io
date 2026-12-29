@@ -106,21 +106,21 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#102f42;--deep:#0b3d5c;--sea:#0f6a8a;--gold:#c99a2e;--gold2:#e8cf8a;--paper:#fffdf8;--mist:#eaf6fc;--line:#c7e2f1}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Amiri',serif;color:var(--ink);font-size:21px;line-height:1.95;background:radial-gradient(circle at 15% 0,#ffffff 0,transparent 34rem),linear-gradient(180deg,#cfeeff 0,#eef9ff 38%,#fffaf0 100%);padding:1.2rem .7rem 2.5rem}
+body{font-family:'Cairo','Amiri',sans-serif;color:var(--ink);font-size:clamp(19px,2.2vw,22px);line-height:2.05;background:radial-gradient(circle at 15% 0,#ffffff 0,transparent 34rem),linear-gradient(180deg,#cfeeff 0,#eef9ff 38%,#fffaf0 100%);padding:1.2rem .7rem 2.5rem}
 main{max-width:58rem;margin:auto;background:rgba(255,253,248,.94);border:1px solid rgba(201,154,46,.35);border-radius:28px;box-shadow:0 28px 80px rgba(11,61,92,.18),inset 0 1px 0 #fff;padding:clamp(1.4rem,4vw,3.4rem);overflow:hidden;position:relative}
 main:before{content:"";position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(90deg,var(--deep),var(--sea),var(--gold),var(--sea),var(--deep))}
 header{text-align:center;padding:1.2rem 0 .4rem}
 header img{width:min(680px,96vw);border-radius:22px;box-shadow:0 30px 70px rgba(46,36,26,.34),0 0 0 1px rgba(201,154,46,.45);border:8px solid #fff;outline:1px solid #e8cf8a;outline-offset:6px;margin-bottom:1.9rem;transition:transform .35s ease,box-shadow .35s ease}header img:hover{transform:translateY(-5px) scale(1.008);box-shadow:0 38px 82px rgba(46,36,26,.4),0 0 0 1px rgba(201,154,46,.6)}
-h1{font-size:clamp(2.15rem,6vw,3.35rem);line-height:1.35;color:var(--deep);text-wrap:balance}
+h1{font-family:'Amiri',serif;font-size:clamp(2.15rem,6vw,3.35rem);line-height:1.35;color:var(--deep);text-wrap:balance}
 .author{display:inline-block;margin-top:.65rem;padding:.18rem 1.5rem;border:1px solid var(--gold2);border-radius:999px;background:#fff8e6;color:#8a6d1f;font-size:1.45rem;font-weight:bold}
 .divider{width:130px;height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:2.2rem auto;border-radius:99px}
-h2{font-size:clamp(1.55rem,4vw,2rem);color:var(--deep);margin:2.7rem 0 1.05rem;padding:.15rem .8rem .35rem 0;border-right:5px solid var(--gold);background:linear-gradient(270deg,#fdf3d7,transparent 72%);border-radius:0 12px 12px 0}
-p{margin-bottom:1.15rem;text-align:justify;text-wrap:pretty}
+h2{font-family:'Amiri',serif;font-size:clamp(1.55rem,4vw,2rem);color:var(--deep);margin:2.7rem 0 1.05rem;padding:.15rem .8rem .35rem 0;border-right:5px solid var(--gold);background:linear-gradient(270deg,#fdf3d7,transparent 72%);border-radius:0 12px 12px 0}
+p{margin-bottom:1.15rem;text-align:justify;text-wrap:pretty;overflow-wrap:break-word}img{max-width:100%;height:auto}
 .data{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
 .data li{background:linear-gradient(150deg,#fff,#eef8fd);border:1px solid var(--line);border-radius:14px;padding:.75rem 1rem;box-shadow:0 5px 16px rgba(11,61,92,.05)}
 .data b{color:#9a7419}
@@ -160,7 +160,7 @@ p{margin-bottom:1.15rem;text-align:justify;text-wrap:pretty}
 .visits{text-align:center;margin-top:2rem;color:#9a7419;font-size:1.05rem}
 .visits img{vertical-align:middle;margin-right:.5rem}
 footer{text-align:center;color:#5b7d8f;font-size:1rem;margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
-@media(max-width:640px){body{font-size:19px;padding:.45rem .35rem 1.4rem}main{border-radius:20px}.press{grid-template-columns:1fr}.buttons a{display:block;margin:.55rem auto;max-width:22rem}}
+@media(max-width:640px){body{font-size:19.5px;line-height:2.05;padding:.45rem .35rem 1.4rem}main{border-radius:20px}.press{grid-template-columns:1fr}.buttons a{display:block;margin:.55rem auto;max-width:22rem}}
 </style>
 </head>
 <body>
